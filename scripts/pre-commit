@@ -2,8 +2,9 @@
 #
 # pre-commit — 拦截向受保护分支的直接提交（本地提醒，需配合远端分支保护规则）
 #
-# 受保护分支：main、feature_2.0.0
-# 若当前在受保护分支上执行 git commit，本 hook 以非零退出阻止提交。
+# 受保护分支：main
+# 若当前在 main 上执行 git commit，本 hook 以非零退出阻止提交。
+# feature_2.0.0 不拦截。
 #
 # 注意：
 #   - 本 hook 仅在本机生效，协作者需启用 core.hooksPath=scripts 才有。
@@ -14,8 +15,8 @@ set -uo pipefail
 
 BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "(unknown)")"
 
-# 受保护分支列表
-PROTECTED=" main feature_2.0.0 "
+# 受保护分支列表（仅 main）
+PROTECTED=" main "
 
 if [ "${PROTECTED#* ${BRANCH} }" != "$PROTECTED" ]; then
   echo "❌ 分支 '$BRANCH' 受保护，禁止直接 commit。" >&2
