@@ -55,9 +55,9 @@ public final class STMarkdownTableViewModel {
         )
 
         let headerFont = style.tableHeaderFont
-            ?? UIFont.st_systemFont(ofSize: max(style.font.pointSize - 1, 12), weight: .semibold)
+            ?? UIFont.st_preferredFont(ofSize: max(style.font.pointSize - 1, 12), weight: .semibold)
         let bodyFont = style.tableFont
-            ?? UIFont.st_systemFont(ofSize: max(style.font.pointSize - 1, 12), weight: .regular)
+            ?? UIFont.st_preferredFont(ofSize: max(style.font.pointSize - 1, 12), weight: .regular)
         let headerTextColor = style.tableHeaderTextColor ?? style.textColor
         let bodyTextColor = style.tableTextColor ?? style.textColor
 
@@ -326,7 +326,7 @@ public final class STMarkdownTableViewModel {
             bgColor.setFill()
             UIBezierPath(ovalIn: CGRect(x: 0, y: 0, width: diameter, height: diameter)).fill()
             let attrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 9, weight: .semibold),
+                .font: UIFont.st_preferredFont(ofSize: 9, forTextStyle: .caption2, weight: .semibold, maxSize: 13),
                 .foregroundColor: style.citationBadgeTextColor ?? UIColor.white,
             ]
             let textSize = (number as NSString).size(withAttributes: attrs)
